@@ -152,15 +152,15 @@ Estas obligaciones se aplican a la **explotación real** de CMapp por parte de u
 ## 7. Guion de trabajo (CE 1i)
 
 
-| Fase | Periodo | Tareas y entregables | Hito | Responsable |
+| Fase | Fechas | Tareas principales | Responsable | Hito |
 |---|---|---|---|---|
-| 0. Inicio | 6-nov a 12-nov-2026 | Documento de inicio y propuesta de proyecto. | Aprobación de la propuesta (12-nov-2026). | Gabriela Luz Delgado; aprobación: tutor (Tever Díaz). |
-| 1. Análisis y documentación inicial | 12-nov a 26-nov-2026 | `01-analisis.md` (RA1) y `01b-sota.md` (estado del arte): empresas, necesidades, requisitos, obligaciones y ayudas. | **H1 (26-nov-2026)** | Gabriela Luz Delgado. |
-| 2. Diseño y planificación | dic-2026 a 21-ene-2027 | Casos de uso, modelo de datos (MySQL), prototipos de interfaz con Tailwind/CSS, arquitectura Laravel y tablero de GitHub Projects con las tareas. | **H2 (21-ene-2027)** | Gabriela Luz Delgado. |
-| 3. Desarrollo de la versión mínima | feb-2027 a 31-mar-2027 | Autenticación y roles (RF-01), clientes y cuentas (RF-02), calendario (RF-03), flujo de aprobación (RF-04) y presupuestos (RF-05). | Versión mínima funcionando antes del 31-mar-2027. | Gabriela Luz Delgado. |
-| 4. Mejoras y pruebas | abr-2027 | Rendimiento y diseño adaptable (RNF-02, RNF-03), ampliaciones opcionales (copys con IA, RF-06; panel de estadísticas, RF-07) y pruebas P-01 a P-08. | Pruebas superadas. | Gabriela Luz Delgado. |
-| 5. Despliegue | abr-2027 | Despliegue de la aplicación en un servidor (opción por decidir). | Aplicación accesible en línea (02-05-2027). | Gabriela Luz Delgado. |
-| 6. Memoria final | abr-2027 a 7-may-2027 | Memoria del proyecto, matriz de trazabilidad completa y repositorio documentado. | **H3 (7-may-2027)** | Gabriela Luz Delgado; evaluación: tutor. |
+| 1 Análisis | 6-nov a 26-nov-2026 | Documento de inicio y propuesta de proyecto; `01-analisis.md` (empresas, necesidades, requisitos, obligaciones y ayudas); `01b-sota.md` (estado del arte). | Alumna; aprueba la propuesta: tutor. | **H1** 26-nov-2026 |
+| 2 Diseño | 26-nov a 10-dic-2026 | `02-diseno.md`: información recopilada, viabilidad técnica, partes del proyecto y alcance (apartados 1 a 4); recursos, presupuesto y financiación (5 a 7); documentación de diseño y calidad (8 y 9). | Alumna; revisa: tutor. | — |
+| 3 Planificación | 10-dic-2026 a 21-ene-2027 | Arquitectura de la aplicación en Laravel; tablero de GitHub Projects con las tareas; plan de pruebas (P-01 a P-08). | Alumna; revisa: tutor. | **H2** 21-ene-2027 |
+| 4 Implementación | 21-ene a 31-mar-2027 | Autenticación y roles (RF-01), clientes y cuentas (RF-02) y calendario (RF-03); flujo de aprobación (RF-04) y presupuestos (RF-05); ampliaciones opcionales (copys con IA, RF-06; panel de estadísticas, RF-07) si hay tiempo. | Alumna. | — |
+| 5 Pruebas | 1-abr a 23-abr-2027 | Pruebas P-01 a P-08; rendimiento y diseño adaptable (RNF-02, RNF-03); corrección de errores. | Alumna. | — |
+| 6 Despliegue | 26-abr a 7-may-2027 | Despliegue de la aplicación en un servidor (opción pendiente de decidir); memoria final y matriz de trazabilidad completa. | Alumna; evalúa: tutor. | **H3** 7-may-2027 |
+| 7 Seguimiento, control y cierre | 11-feb a 18-jun-2027 (en paralelo a las fases 4, 5 y 6) | Registro de tutorías en `registro-tutoria.md`; bitácora de uso de IA; cierre del proyecto. | Alumna; seguimiento: tutor. | — |
 
 ## 8. Glosario
 

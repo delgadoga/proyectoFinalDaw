@@ -15,3 +15,5 @@ Esta bitácora **hace de declaración de uso de IA** del módulo.
 |---|---|---|---|
 | 2026-11-24 | `pendiente` | Pedí pasar la tabla de empresas a 7 columnas (Tamaño, Forma, Ámbito, Servicio, Fuente con fecha y Estado); la tabla la redactó la IA y quedó con esas columnas | `docs/01-analisis.md` (apartado 1) y el enlace de la hoja de cálculo en `docs/01b-sota.md` (apartado 2) |
 | 2026-11-26 | `documentador` · `opencode/deepseek-v4.1-flash-free` | «Paso 8, el hueco del SOTA»: reescribió una línea para reconocer que Metricool y Planable son más completas para agencias grandes; decidí dejarlo dicho así | `docs/01b-sota.md` (apartado 5) |
+| 2026-12-06 | Claude · Opus 5.5 | Pedí revisar el paso 5 y el guion. La IA propuso las medidas de los objetivos, la matriz y la tabla de 7 fases; yo decidí agruparlos en 4 objetivos y que RF-06 y RF-07 no condicionen las medidas | `docs/01-analisis.md` (apartados 4 y 7) |
+| 2026-12-08 | Claude · Opus 5.5 | La IA me propuso las fuentes del D1 y corrigió mis frases; yo leí las 6 fuentes y elegí Laravel con mis motivos (D2) | `docs/02-diseno.md` (apartados 1 y 2) |
