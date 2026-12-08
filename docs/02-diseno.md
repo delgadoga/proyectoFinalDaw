@@ -34,27 +34,31 @@
 
 | Parte | Qué contiene | Requisitos que cubre |
 |---|---|---|
-| Acceso y roles | Registro, inicio de sesión, rol CM / Cliente, control de acceso | RF-01, RNF-01 |
-| Clientes y cuentas | Alta, edición y listado de clientes y sus cuentas | RF-02 |
-| Calendario y publicaciones | Publicaciones con imágenes, fecha, hora y copy; vista de calendario | RF-03, RF-06 (ampliación) |
-| Aprobaciones | Estados de cada publicación y registro de quién y cuándo | RF-04 |
-| Presupuestos | Creación por el CM y aceptación por el cliente | RF-05 |
+| Acceso y roles | Alta del cliente por el CM, inicio de sesión, cambio de contraseña en el primer acceso, rol CM / Cliente y control de acceso | RF-01, RNF-01 |
+| Clientes y cuentas | Alta, edición y listado de clientes con su ficha (temática, manual de marca, zona horaria y redes que se gestionan) | RF-02 |
+| Calendario y publicaciones | Publicaciones de distintos tipos (imagen, vídeo por enlace, carrusel, reel, short) para una o varias redes, con copy, fecha y hora y sus estados; vista de calendario mensual donde se pueden mover las publicaciones arrastrándolas para reorganizarlas | RF-03, RF-06 (ampliación) |
+| Aprobaciones | Aprobación completa o por partes, cambios con comentario y 1 ronda incluida; envío de la tanda a revisión con aviso y recordatorio al cliente, avisos al CM y cancelación automática si no se aprueba a tiempo | RF-04, RF-08, RF-09, RF-10 |
+| Presupuestos | Paquete mensual de N publicaciones por red con precio final; el cliente acepta, rechaza o pide cambios; las publicaciones se descuentan al programarlas y no se pueden enviar más de las contratadas; el cliente ve contratadas y pendientes de aprobar | RF-05 |
 | Panel de estadísticas | Totales y evolución mensual por cuenta | RF-07 (ampliación) |
 
 ## 4. Objetivos y alcance (CE 2d)
 
 | Objetivo | Cómo se mide |
 |---|---|
-| OBJ-01 Separar el entorno del CM y el portal del cliente con acceso por roles. | Cada rol entra solo a su panel y el 100 % de los intentos de un cliente de abrir recursos de otro se rechazan (403 o redirección). |
-| OBJ-02 Planificar en un único sitio el contenido de todos los clientes. | El CM da de alta 3 clientes de prueba y planifica un mes de cada uno (10 publicaciones) sin salir de la app. |
-| OBJ-03 Formalizar con el cliente aprobaciones y presupuestos, dejando registro. | El 100 % de los cambios de estado de publicaciones y presupuestos quedan guardados con fecha y usuario. |
-| OBJ-04 Ofrecer una aplicación ágil desde cualquier dispositivo. | Rutas principales en menos de 2 s y maquetación correcta de 375 px a 1280 px. |
+| OBJ-01 Separar el entorno de trabajo del CM y el portal del cliente con acceso por roles. | Cada rol entra solo a su panel y el 100 % de los intentos de un cliente de abrir recursos de otro cliente se rechazan (403 o redirección). |
+| OBJ-02 Planificar en un único sitio el contenido de todos los clientes, sin calendarios externos ni PDFs. | El CM da de alta 3 clientes de prueba y planifica un mes de cada uno (10 publicaciones) sin salir de la app. |
+| OBJ-03 Formalizar con el cliente las aprobaciones y los presupuestos, dejando registro. | El 100 % de los cambios de estado de publicaciones y presupuestos quedan guardados con fecha y usuario. |
+| OBJ-04 Ofrecer al cliente una aplicación ágil que funcione desde cualquier dispositivo. | Las rutas principales responden en menos de 2 s y la maquetación es correcta de 375 px a 1280 px. |
 
 | Entra en el proyecto | No entra (y por qué) |
 |---|---|
-| RF-01 a RF-05 y RNF-01 a RNF-03 (versión mínima) | Publicación automática en las redes mediante sus APIs: pendiente de decidir con el tutor; requiere permisos de cada red y no cabe en el plazo (REST-02) |
+| RF-01 a RF-05, RF-08 a RF-10 y RNF-01 a RNF-03 (versión mínima). Si el tiempo aprieta, RF-09 es lo primero que se recorta | Publicación automática en las redes mediante sus APIs: requiere permisos de cada red y no cabe en el plazo (REST-02); queda para una versión futura, después del FP |
 | Datos de ejemplo o ficticios | RF-06 (copys con IA) y RF-07 (panel de estadísticas): son ampliaciones; solo se harán si sobra tiempo tras la versión mínima |
-| — | Pagos en línea de presupuestos: la aceptación basta para RF-05 |
+| — | Pagos en línea y facturas: el presupuesto va a precio final y por ahora no se factura desde la app |
+| — | Varias personas por cliente (por ejemplo, un asistente) y colaboradores del CM: ampliaciones |
+| — | Horario laborable configurable por el CM y límite mensual de cambios: ampliaciones; en la versión mínima, días laborables de lunes a viernes y 1 ronda por publicación |
+| — | Subir vídeos a la app: en la versión mínima se indica un enlace (por ejemplo, de Drive) |
+| — | Otros idiomas: la primera versión es solo en español |
 | — | Datos personales reales (REST-03): solo datos de ejemplo |
 | — | App móvil nativa: el diseño adaptable (RNF-03) cubre el móvil |
 
@@ -78,10 +82,11 @@
 flowchart LR
     CM["Community Manager"] -->|"gestiona clientes, publicaciones y presupuestos"| S["CMapp"]
     C["Cliente"] -->|"aprueba publicaciones y acepta presupuestos"| S
-    S -->|"genera propuestas de copy (RF-06, ampliación)"| IA["API de IA"]
+    S -->|"avisa y recuerda publicaciones por aprobar (RF-08)"| M["Servicio de correo"]
+    M -->|"correo de aviso con enlace a CMapp"| C
 ```
 
-**Cómo leerlo:** pendiente (1 o 2 frases tuyas). Idea: dos tipos de persona usan CMapp; la única conexión externa es la API de IA, y es opcional.
+**Cómo leerlo:** el Community Manager carga en CMapp todo el contenido del cliente y, al terminar el paquete contratado, CMapp envía un aviso por correo al cliente. El cliente entra en CMapp para aceptar, pedir cambios o rechazar las publicaciones; el correo solo avisa y recuerda, todo se decide dentro de la aplicación.
 
 ### 8.2 Partes de la aplicación, datos e interfaz
 
