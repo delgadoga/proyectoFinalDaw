@@ -64,15 +64,41 @@
 
 ## 5. Recursos (CE 2e)
 
-*Semana del 3-dic. Recursos materiales y personales, con cantidades.*
+| Recurso | Tipo (personal / material) | Cantidad | Para qué parte |
+|---|---|---|---|
+| Desarrolladora (alumna) | personal | 105 h (4 h por semana, de nov-2026 a may-2027) | Todas |
+| Tutor del proyecto | personal | 1 revisión por semana | Todas (seguimiento) |
+| Cliente de confianza que prueba la app (con datos ficticios, REST-03) | personal | 2 h (fase de pruebas) | Aprobaciones, Presupuestos |
+| Ordenador personal | material | 1 | Todas |
+| Conexión a internet | material | 1 línea | Todas |
+| VS Code | material | 1 | Todas |
+| Laragon (PHP, MySQL, Composer y Node.js en local) | material | 1 | Todas |
+| Laravel | material | 1 | Todas |
+| Tailwind CSS | material | 1 | Todas (interfaz) |
+| FullCalendar | material | 1 | Calendario y publicaciones |
+| Git y GitHub | material | 1 repositorio | Todas |
+| Asistentes de IA (OpenCode, Claude y Gemini) | material | 3 | Todas (documentación y código) |
+| Servicio de correo de pruebas | material | 1 cuenta | Aprobaciones (RF-08, RF-10) |
+| Alojamiento web | material | 1 (por decidir, fase 6) | Todas (despliegue en H3) |
 
 ## 6. Presupuesto (CE 2f)
 
-*Semana del 3-dic. Presupuesto desglosado y coherente con los recursos.*
+> **Guía.** Una fila por cada recurso del apartado 5, aunque cueste 0 €.
+
+| Concepto | Cantidad | Precio por unidad | Total | Enlace del precio, fecha y estado (`leído` / `sin leer`) |
+|---|---|---|---|---|
+| [RELLENAR] | | | | |
+| **Total** | | | **[RELLENAR] €** | |
 
 ## 7. Financiación (CE 2g)
 
-*Semana del 3-dic. Cuánto dinero hace falta para empezar y de dónde sale.*
+> **Guía.** Cuánto dinero hace falta para ponerlo en marcha y de dónde sale.
+
+**Dinero necesario para empezar:** [RELLENAR] €
+
+| Origen del dinero | Cantidad | Condiciones |
+|---|---|---|
+| [RELLENAR] | | |
 
 ## 8. Documentación de diseño (CE 2h)
 
@@ -90,8 +116,53 @@ flowchart LR
 
 ### 8.2 Partes de la aplicación, datos e interfaz
 
-*Semana del 3-dic.*
+#### 8.2.1 Partes de la aplicación
+
+```mermaid
+flowchart LR
+    U["[Persona que lo usa]"] --> W["[Parte web: tecnología]"]
+    W --> S["[Servidor: tecnología]"]
+    S --> B[("[Base de datos]")]
+```
+
+**Cómo leerlo:** [RELLENAR: 1 o 2 frases]
+
+#### 8.2.2 Datos
+
+```mermaid
+erDiagram
+    ENTIDAD_A ||--o{ ENTIDAD_B : "tiene"
+    ENTIDAD_A {
+        int id
+        string nombre
+    }
+    ENTIDAD_B {
+        int id
+        date fecha
+    }
+```
+
+**Cómo leerlo:** [RELLENAR]
+
+#### 8.2.3 Interfaz
+
+| Pantalla | Quién la usa | Qué se ve y qué se puede hacer | Requisitos |
+|---|---|---|---|
+| [RELLENAR] | | | |
+
+```mermaid
+flowchart LR
+    P1["[Pantalla 1]"] -->|"[botón o acción]"| P2["[Pantalla 2]"]
+```
+
+**Cómo leerlo:** [RELLENAR]
 
 ## 9. Calidad a controlar (CE 2i)
 
-*Semana del 3-dic. Aspectos de calidad (accesibilidad, rendimiento, seguridad...) con su umbral.*
+> **Guía.** Tres aspectos o más. El umbral es el mínimo que aceptas.
+
+| Aspecto | Umbral | Cómo lo voy a medir |
+|---|---|---|
+| Accesibilidad | [RELLENAR] | |
+| Rendimiento | [RELLENAR] | |
+| Seguridad | [RELLENAR] | |
