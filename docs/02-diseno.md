@@ -1,12 +1,6 @@
 # 02 · Diseño de mi proyecto (RA2)
 
-> **Plantilla.** Se entrega con **H2, el 21-ene-2027**. La rellenas en dos semanas: apartados **1 a 4** y el **contexto** del 8 (26-nov a 3-dic), y el resto (3 a 10-dic).
-> Cómo se hace: guía **H2-A** del repositorio del curso. Borra los bloques «Guía» al rellenar.
-> Tu repositorio es público: no escribas claves ni datos personales.
-
 ## 1. Información recopilada (CE 2a)
-
-> **Guía.** Los temas que necesitas saber antes de diseñar. Cada tema, con **dos fuentes independientes** como mínimo.
 
 | Tema | Qué he averiguado | Enlace | Fecha de acceso | Estado (`leído` / `sin leer`) |
 |---|---|---|---|---|
@@ -18,8 +12,6 @@
 | Calendario de contenido (RF-03, opcional) | TOAST UI Calendar también trae vistas mensual, semanal y diaria; además permite mover o alargar una publicación arrastrándola y tiene ventanas ya hechas para crear y ver el detalle de un evento. | [TOAST UI Calendar](https://ui.toast.com/tui-calendar) | 08-12-2026 | `leído` |
 
 ## 2. Viabilidad técnica (CE 2b)
-
-> **Guía.** Compara **dos alternativas o más** y decide.
 
 | Criterio | Alternativa A: Laravel + MySQL + Blade/Tailwind | Alternativa B: PHP sin framework + MySQL |
 |---|---|---|
@@ -77,28 +69,39 @@
 | Tailwind CSS | material | 1 | Todas (interfaz) |
 | FullCalendar | material | 1 | Calendario y publicaciones |
 | Git y GitHub | material | 1 repositorio | Todas |
-| Asistentes de IA (OpenCode, Claude y Gemini) | material | 3 | Todas (documentación y código) |
+| Asistentes de IA (OpenCode y Claude, planes gratuitos) | material | 2 | Todas (documentación y código) |
 | Servicio de correo de pruebas | material | 1 cuenta | Aprobaciones (RF-08, RF-10) |
 | Alojamiento web | material | 1 (por decidir, fase 6) | Todas (despliegue en H3) |
 
 ## 6. Presupuesto (CE 2f)
 
-> **Guía.** Una fila por cada recurso del apartado 5, aunque cueste 0 €.
-
 | Concepto | Cantidad | Precio por unidad | Total | Enlace del precio, fecha y estado (`leído` / `sin leer`) |
 |---|---|---|---|---|
-| [RELLENAR] | | | | |
-| **Total** | | | **[RELLENAR] €** | |
+| Desarrolladora (alumna) | 105 h | 10,30 €/h | 1.081,50 € | [XIX Convenio de consultoría y TIC](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7766), anexo I, tablas de 2026, área 3 (Programación), grupo D, nivel 3: 18.542,34 € al año ÷ 1.800 h de jornada anual (art. 20). 17-12-2026, `sin leer` |
+| Tutor del proyecto | 1 revisión por semana | 0 € | 0 € | Lo pone el centro dentro del ciclo; no tiene coste para el proyecto |
+| Cliente de confianza que prueba la app | 2 h | 0 € | 0 € | Colabora sin coste |
+| Ordenador personal | 1 | 0 € | 0 € | Ya lo tengo; no se compra para el proyecto |
+| Conexión a internet | 1 línea | 0 € | 0 € | Ya la tengo; no tiene coste aparte para el proyecto |
+| VS Code | 1 | 0 € | 0 € | Gratuito |
+| Laragon | 1 | 0 € | 0 € | Gratuito para uso no comercial ([política de Laragon](https://laragon.org/free-license-policy)) |
+| Laravel | 1 | 0 € | 0 € | Software libre |
+| Tailwind CSS | 1 | 0 € | 0 € | Software libre |
+| FullCalendar | 1 | 0 € | 0 € | Versión estándar, software libre |
+| Git y GitHub | 1 repositorio | 0 € | 0 € | Git es libre y el plan gratuito de GitHub incluye repositorios públicos |
+| Asistentes de IA (OpenCode y Claude) | 2 | 0 € | 0 € | Uso sus planes gratuitos para el proyecto |
+| Servicio de correo de pruebas | 1 cuenta | 0 € | 0 € | Plan gratuito |
+| Alojamiento web | 1 | 0 € | 0 € | Por ahora la app se presenta en local; se decide en la fase 6 |
+| **Total** | | | **1.081,50 €** | |
 
 ## 7. Financiación (CE 2g)
 
-> **Guía.** Cuánto dinero hace falta para ponerlo en marcha y de dónde sale.
-
-**Dinero necesario para empezar:** [RELLENAR] €
+**Dinero necesario para empezar:** 0 €. El único coste del presupuesto son mis horas (1.081,50 €), que aporto con mi trabajo y no se pagan en dinero; el resto de recursos son gratuitos o ya los tengo.
 
 | Origen del dinero | Cantidad | Condiciones |
 |---|---|---|
-| [RELLENAR] | | |
+| Recursos propios: mis horas de trabajo | 1.081,50 € (105 h) | Se aportan en tiempo, no en dinero; no hay que devolverlas |
+| Recursos propios: ordenador e internet | 0 € | Ya los tengo |
+| Si en la fase 6 hace falta alojamiento | Lo que cueste el plan elegido | Lo pagaría con ahorros propios; si se presenta en local, no hace falta |
 
 ## 8. Documentación de diseño (CE 2h)
 
@@ -120,49 +123,110 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    U["[Persona que lo usa]"] --> W["[Parte web: tecnología]"]
-    W --> S["[Servidor: tecnología]"]
-    S --> B[("[Base de datos]")]
+    CM["Community Manager"] --> W["Parte web: vistas Blade + Tailwind CSS + FullCalendar (JavaScript)"]
+    C["Cliente"] --> W
+    W -->|"formularios y peticiones HTTP"| S["Servidor: Laravel (PHP), con controladores, Policies y tarea programada (RF-09)"]
+    S -->|"consultas Eloquent"| B[("Base de datos: MySQL")]
+    S -->|"avisos RF-08 y RF-10"| M["Servicio de correo de pruebas"]
 ```
 
-**Cómo leerlo:** [RELLENAR: 1 o 2 frases]
+**Cómo leerlo:** el CM y el cliente usan CMapp desde el navegador, con pantallas hechas en Blade y Tailwind y el calendario de FullCalendar. Cada acción llega al servidor Laravel, que comprueba con las Policies que el usuario puede hacerla, guarda los datos en MySQL y envía los avisos por correo; una tarea programada cancela cada día las publicaciones que no se aprobaron a tiempo (RF-09).
 
 #### 8.2.2 Datos
 
 ```mermaid
 erDiagram
-    ENTIDAD_A ||--o{ ENTIDAD_B : "tiene"
-    ENTIDAD_A {
+    USUARIO ||--o| CLIENTE : "es"
+    CLIENTE ||--o{ RED_CLIENTE : "gestiona"
+    CLIENTE ||--o{ PUBLICACION : "tiene"
+    PUBLICACION }o--|{ RED_CLIENTE : "se publica en"
+    PUBLICACION ||--o{ REVISION : "recibe"
+    USUARIO ||--o{ REVISION : "hace"
+    CLIENTE ||--o{ PRESUPUESTO : "recibe"
+    PRESUPUESTO ||--|{ LINEA_PRESUPUESTO : "incluye"
+    USUARIO {
         int id
         string nombre
+        string email
+        string rol
+        boolean debe_cambiar_password
     }
-    ENTIDAD_B {
+    CLIENTE {
         int id
-        date fecha
+        string sector
+        string manual_marca
+        string zona_horaria
+    }
+    RED_CLIENTE {
+        int id
+        string red
+    }
+    PUBLICACION {
+        int id
+        string tipo
+        text copy
+        datetime fecha_hora
+        string estado
+        string enlace_video
+    }
+    REVISION {
+        int id
+        string parte
+        string decision
+        text comentario
+        datetime fecha
+        boolean ronda_extra
+    }
+    PRESUPUESTO {
+        int id
+        date mes
+        decimal precio_final
+        string estado
+    }
+    LINEA_PRESUPUESTO {
+        int id
+        string red
+        int num_publicaciones
     }
 ```
 
-**Cómo leerlo:** [RELLENAR]
+**Cómo leerlo:** cada cliente tiene su usuario para entrar (el CM también es un USUARIO, con rol CM), sus redes, sus publicaciones y sus presupuestos. Una publicación se programa en una o varias redes del cliente, y cada aprobación, petición de cambios o rechazo queda guardado en REVISION con la fecha y el usuario (OBJ-03). Un presupuesto tiene una línea por red con el número de publicaciones contratadas. La tanda que se envía a revisión (RF-08) no tiene tabla propia: son las publicaciones que pasan a «pendiente» a la vez.
 
 #### 8.2.3 Interfaz
 
 | Pantalla | Quién la usa | Qué se ve y qué se puede hacer | Requisitos |
 |---|---|---|---|
-| [RELLENAR] | | | |
+| Inicio de sesión | CM y cliente | Correo y contraseña; cada rol entra a su panel | RF-01, RNF-01 |
+| Cambiar contraseña | Cliente | Obligatoria en el primer acceso | RF-01 |
+| Lista de clientes | CM | Clientes con su sector; dar de alta y editar | RF-02 |
+| Ficha del cliente | CM | Sector, manual de marca, zona horaria y redes que se gestionan | RF-02 |
+| Calendario del cliente | CM | Mes con las publicaciones y su estado; arrastrarlas para moverlas; botón «Enviar a revisión» | RF-03, RF-08, RF-09 |
+| Formulario de publicación | CM | Tipo, redes, copy, imagen o enlace del vídeo, fecha y hora | RF-03 |
+| Presupuestos | CM y cliente | El CM crea el paquete mensual por red; el cliente lo acepta, lo rechaza o pide cambios | RF-05 |
+| Panel del cliente | Cliente | «Contratadas / para aprobar» y lista de publicaciones pendientes | RF-04, RF-05 |
+| Revisar publicación | Cliente | Aprobar todo o por partes, pedir cambios con comentario o rechazar | RF-04 |
 
 ```mermaid
 flowchart LR
-    P1["[Pantalla 1]"] -->|"[botón o acción]"| P2["[Pantalla 2]"]
+    L["Inicio de sesión"] -->|"entra como CM"| LC["Lista de clientes"]
+    LC -->|"abrir cliente"| F["Ficha del cliente"]
+    F -->|"ver calendario"| CAL["Calendario del cliente"]
+    CAL -->|"nueva o editar publicación"| FP["Formulario de publicación"]
+    F -->|"presupuestos"| PR["Presupuestos"]
+    L -->|"primer acceso del cliente"| CC["Cambiar contraseña"]
+    CC -->|"guardar"| PC["Panel del cliente"]
+    L -->|"entra como cliente"| PC
+    PC -->|"abrir publicación pendiente"| RP["Revisar publicación"]
+    PC -->|"ver presupuesto"| PR
 ```
 
-**Cómo leerlo:** [RELLENAR]
+**Cómo leerlo:** el CM entra a la lista de clientes, abre la ficha de uno y desde ahí va a su calendario, donde crea o edita publicaciones, o a sus presupuestos. El cliente, la primera vez, cambia la contraseña; después entra a su panel, desde el que revisa las publicaciones pendientes o responde a un presupuesto.
 
 ## 9. Calidad a controlar (CE 2i)
 
-> **Guía.** Tres aspectos o más. El umbral es el mínimo que aceptas.
-
 | Aspecto | Umbral | Cómo lo voy a medir |
 |---|---|---|
-| Accesibilidad | [RELLENAR] | |
-| Rendimiento | [RELLENAR] | |
-| Seguridad | [RELLENAR] | |
+| Accesibilidad | Puntuación de 90 o más en las pantallas principales | Lighthouse (Chrome), apartado Accesibilidad |
+| Rendimiento | Menos de 2 s en las rutas principales (RNF-02) | Pestaña Red de las herramientas del navegador y Lighthouse |
+| Seguridad | El 100 % de los intentos de abrir datos de otro cliente se rechazan y no hay claves en el repositorio (RNF-01) | Prueba P-02 con URL forzada; revisar `.env` y `.gitignore` antes de cada Pull Request |
+| Diseño adaptable | Sin scroll horizontal ni elementos cortados de 375 px a 1280 px (RNF-03) | Modo dispositivo de las herramientas del navegador, en 375, 768 y 1280 px |
