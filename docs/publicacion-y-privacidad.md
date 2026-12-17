@@ -43,4 +43,4 @@ Para una entrevista conviene tu **nombre real**. Si prefieres no exponerlo, usa 
 |---|---|
 | ¿Nombre real o alias? | Nombre real |
 | ¿Repositorio público o privado hasta la defensa (excepción)? | Público|
-| ¿Dónde se guarda mi seguimiento? | En GitHub |
+| ¿Dónde se guarda mi seguimiento? | Lo personal y la evaluación, en mi carpeta de Teams «DAW2 - …» compartida con el tutor y por correo. En este repositorio solo va lo técnico. |
